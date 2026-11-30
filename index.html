@@ -46,7 +46,8 @@
       ::-webkit-scrollbar {
         display: none;
       }
-      .men-beads-track {
+      .men-beads-track,
+      .women-bag-track {
         display: flex;
         gap: 1.5rem;
         overflow-x: auto;
@@ -55,20 +56,24 @@
         scrollbar-width: none;
         -ms-overflow-style: none;
       }
-      .men-beads-track::-webkit-scrollbar {
+      .men-beads-track::-webkit-scrollbar,
+      .women-bag-track::-webkit-scrollbar {
         display: none;
       }
-      .men-beads-card {
+      .men-beads-card,
+      .women-bag-card {
         flex: 0 0 100%;
         scroll-snap-align: start;
       }
       @media (min-width: 768px) {
-        .men-beads-card {
+        .men-beads-card,
+        .women-bag-card {
           flex-basis: calc((100% - 1.5rem) / 2);
         }
       }
       @media (min-width: 1024px) {
-        .men-beads-card {
+        .men-beads-card,
+        .women-bag-card {
           flex-basis: calc((100% - 3rem) / 3);
         }
       }
@@ -104,7 +109,8 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        .men-beads-track {
+        .men-beads-track,
+        .women-bag-track {
           scroll-behavior: auto;
         }
       }
@@ -1418,6 +1424,7 @@
           aria-label="Men's bead designs"
           aria-roledescription="carousel"
           class="w-full bg-surface-container-low py-20 lg:py-28"
+          data-carousel
           id="men-bead-designs"
         >
           <div
@@ -1820,39 +1827,107 @@
           </div>
         </section>
 
+        <!-- women's bag collection -->
+
         <!-- =========================================================================
-       FEATURED HAIRSTYLES SHOWCASE: Editorial Gallery
+       WOMEN'S BEADED BAG COLLECTION
        ========================================================================= -->
-        <section class="w-full bg-surface py-20 lg:py-28" id="showcase">
+        <section
+          aria-label="Women's beaded bags"
+          aria-roledescription="carousel"
+          class="w-full bg-surface py-20 lg:py-28"
+          data-carousel
+          id="showcase"
+        >
           <div
             class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin"
           >
-            <div class="text-center max-w-2xl mx-auto mb-16">
-              <span
-                class="font-label-caps text-label-caps text-primary uppercase tracking-[0.25em] block mb-3"
-                >Couture Archival Works</span
-              >
-              <h2
-                class="font-headline-lg text-headline-lg text-on-surface mb-4"
-              >
-                Styles That Make a Statement
-              </h2>
-              <p class="font-body-md text-body-md text-on-surface-variant">
-                Each install is uniquely mapped to facial contours, hair
-                density, and personal lifestyle for effortless luxury.
-              </p>
+            <div
+              class="mb-10 flex flex-col gap-6 md:mb-12 md:flex-row md:items-end md:justify-between"
+            >
+              <div class="max-w-2xl">
+                <span
+                  class="mb-3 block font-label-caps text-label-caps uppercase tracking-[0.25em] text-primary"
+                  >Designed for her</span
+                >
+                <h2
+                  class="mb-4 font-headline-lg text-headline-lg text-on-surface"
+                >
+                  Women's Beaded Bags
+                </h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                  Discover handcrafted beaded bags in playful colors and
+                  statement finishes. Find a favorite and ask us about it.
+                </p>
+              </div>
+              <div class="flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  class="mr-2 font-label-sm text-label-sm text-on-surface-variant"
+                  data-carousel-counter
+                  >01 / 07</span
+                >
+                <button
+                  aria-label="Previous bags"
+                  aria-controls="women-bag-track"
+                  class="flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-surface text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  data-carousel-previous
+                  type="button"
+                >
+                  <span aria-hidden="true" class="material-symbols-outlined"
+                    >arrow_back</span
+                  >
+                </button>
+                <button
+                  aria-label="Pause automatic carousel"
+                  aria-controls="women-bag-track"
+                  aria-pressed="false"
+                  class="flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-surface text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
+                  data-carousel-toggle
+                  type="button"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="material-symbols-outlined"
+                    data-carousel-icon
+                    >pause</span
+                  >
+                </button>
+                <button
+                  aria-label="Next bags"
+                  aria-controls="women-bag-track"
+                  class="flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-surface text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  data-carousel-next
+                  type="button"
+                >
+                  <span aria-hidden="true" class="material-symbols-outlined"
+                    >arrow_forward</span
+                  >
+                </button>
+              </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div
+              aria-label="Women's beaded bags"
+              class="women-bag-track"
+              data-carousel-track
+              id="women-bag-track"
+              tabindex="0"
+            >
               <div
-                class="group relative flex flex-col rounded-xl overflow-hidden bg-surface-container-lowest border border-outline-variant/30 hover:border-primary/50 shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer"
+                aria-label="1 of 7"
+                aria-roledescription="slide"
+                class="women-bag-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl"
+                role="group"
               >
                 <div
                   class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container"
                 >
                   <img
+                    alt="A row of colorful beaded mini bags with chain straps"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    data-alt="High fashion photograph of honey blonde ombre boho knotless braids styled with delicate gold thread and cuffs, elegant model posed thoughtfully"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoTpAnk5kkjYMN3v6ULj_wmB7mzhj3qTF7glTq-ZBGgKVbcla4x2jB8jhAc52PJirbDae4ogDXfYk8ewuHmqmcO-UW3DDgrMzeAi_V7otsXXNzScXY8js_g0kM0eTCBaH7dYcz8WBGw5CAyxlCQLMeH5so1ITSId2DIbBgEn7_qaQgr3hIjxNq_gYPtBtTaCXMeH-ALaI-zKNf85nW9BxGQvW89vqt_qGAZo5TW1k"
+                    data-alt="Multicolor beaded mini bags in black, rose pink, blue, and pearl"
+                    loading="lazy"
+                    src="./image/bag1.jpg"
                   />
                   <div
                     class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"
@@ -1860,19 +1935,19 @@
                   <div class="absolute top-4 left-4">
                     <span
                       class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm transition-transform duration-300 group-hover:scale-105"
-                      >Look 01</span
+                      >Bag 01</span
                     >
                   </div>
                   <div class="absolute bottom-4 left-4 right-4 text-surface">
                     <p
                       class="font-headline-sm text-[20px] text-surface mb-1 group-hover:text-primary-fixed transition-colors duration-300"
                     >
-                      Honey Blonde Ombré Boho
+                      Color Pop Beaded Clutches
                     </p>
                     <p
                       class="font-body-sm text-body-sm text-surface-dim font-light"
                     >
-                      $540 • 5.5 Hours
+                      Multicolor • Chain strap
                     </p>
                   </div>
                 </div>
@@ -1880,19 +1955,21 @@
                   <div
                     class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"
                   >
-                    <span>Length: 32 inches</span
-                    ><span>Blend: Raw Cambodian Curls</span>
+                    <span>Colors: Black, rose &amp; blue</span
+                    ><span>Finish: Glossy beads</span>
                   </div>
                   <p
                     class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2"
                   >
-                    Custom-mixed caramel and honey tones layered with bouncy
-                    human ringlets.
+                    A bright mini-bag collection with colorful beadwork and
+                    polished chain details.
                   </p>
                   <a
                     class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300"
-                    href="#reserve-concierge"
-                    ><span>Book This Signature Look</span
+                    href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20the%20Color%20Pop%20Beaded%20Clutches."
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    ><span>Ask about this bag</span
                     ><span
                       class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300"
                       >north_east</span
@@ -1901,15 +1978,20 @@
                 </div>
               </div>
               <div
-                class="group relative flex flex-col rounded-xl overflow-hidden bg-surface-container-lowest border border-outline-variant/30 hover:border-primary/50 shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer"
+                aria-label="2 of 7"
+                aria-roledescription="slide"
+                class="women-bag-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl"
+                role="group"
               >
                 <div
                   class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container"
                 >
                   <img
+                    alt="Pink and pearl-white beaded mini handbags with matching straps"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    data-alt="Editorial close-up of 6 architectural stitch braids with delicate curved feeder lines and slick edges, high gloss shine on clean scalp"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcjRgYHSpXJDuYXGJfkt9NQH6kAG3NFqA7WVacJfTdMABgBmyodq0zr6O7M73SsTV4ZNFdEhQ0fD7qyy8biI3iszc6rJxKeqUkv8pBWJd-FLOf5OvJTRzuILb688o-rOp-ywlckLqHOyYiCGy9ZGVNsAVB-AFjBSAiEGX1P-3CXV_VQt3pBpOG1NMsDaEZG9uZGPc-IyN8zHLQRqri8fxfwYfQ0ekkw216f2guxU0"
+                    data-alt="Pink and pearl-white beaded mini bags displayed with matching beaded straps"
+                    loading="lazy"
+                    src="./image/bag2.jpg"
                   />
                   <div
                     class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"
@@ -1917,19 +1999,19 @@
                   <div class="absolute top-4 left-4">
                     <span
                       class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm transition-transform duration-300 group-hover:scale-105"
-                      >Look 02</span
+                      >Bag 02</span
                     >
                   </div>
                   <div class="absolute bottom-4 left-4 right-4 text-surface">
                     <p
                       class="font-headline-sm text-[20px] text-surface mb-1 group-hover:text-primary-fixed transition-colors duration-300"
                     >
-                      Architectural 6-Stitch Crown
+                      Pearl &amp; Pink Mini Bags
                     </p>
                     <p
                       class="font-body-sm text-body-sm text-surface-dim font-light"
                     >
-                      $270 • 2.5 Hours
+                      Pink &amp; pearl • Mini size
                     </p>
                   </div>
                 </div>
@@ -1937,19 +2019,21 @@
                   <div
                     class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"
                   >
-                    <span>Symmetry: Curved Radial</span
-                    ><span>Duration: 4-6 Weeks</span>
+                    <span>Palette: Pink &amp; pearl</span
+                    ><span>Detail: Beaded straps</span>
                   </div>
                   <p
                     class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2"
                   >
-                    Geometric feeder precision engineered with ergonomic balance
-                    and zero hairline stress.
+                    A soft pink and pearl pairing that adds a polished touch to
+                    an everyday or occasion look.
                   </p>
                   <a
                     class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300"
-                    href="#reserve-concierge"
-                    ><span>Book This Signature Look</span
+                    href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20the%20Pearl%20and%20Pink%20Mini%20Bags."
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    ><span>Ask about this bag</span
                     ><span
                       class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300"
                       >north_east</span
@@ -1958,15 +2042,20 @@
                 </div>
               </div>
               <div
-                class="group relative flex flex-col rounded-xl overflow-hidden bg-surface-container-lowest border border-outline-variant/30 hover:border-primary/50 shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer"
+                aria-label="3 of 7"
+                aria-roledescription="slide"
+                class="women-bag-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl"
+                role="group"
               >
                 <div
                   class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container"
                 >
                   <img
+                    alt="Purple beaded crossbody bag displayed with a smartphone"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    data-alt="Sensational fashion portrait of woman sporting long French curl knotless braids with spiral spiraling bouncy ends in soft light espresso tones"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfx_HwBDKcbiZDvWkyxHq3BD-6dEFuok4FyITRxEvRNucHG5-1Qc20iD077Uj6ZpFR2UmgSqAmmDoLMIvRua2hwgdIrShX57EqmPwO3UXO-6-SN-jyF9gutX4lLkIlb-o1X8ku8imGvSEotMi0OttZWPVR2DbK9zjNUU47TdEB2YcGZsBvv22FJvlpmxE7W40IngYD4B3jeRN032bRkQbUDBiCho_As9XKmTdWhuE"
+                    data-alt="Violet beaded crossbody pouch styled with a phone and accessories"
+                    loading="lazy"
+                    src="./image/bag3.jpg"
                   />
                   <div
                     class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"
@@ -1974,19 +2063,19 @@
                   <div class="absolute top-4 left-4">
                     <span
                       class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm transition-transform duration-300 group-hover:scale-105"
-                      >Look 03</span
+                      >Bag 03</span
                     >
                   </div>
                   <div class="absolute bottom-4 left-4 right-4 text-surface">
                     <p
                       class="font-headline-sm text-[20px] text-surface mb-1 group-hover:text-primary-fixed transition-colors duration-300"
                     >
-                      French Curl Knotless
+                      Violet Beaded Crossbody
                     </p>
                     <p
                       class="font-body-sm text-body-sm text-surface-dim font-light"
                     >
-                      $370 • 4.5 Hours
+                      Rich violet • Phone pouch
                     </p>
                   </div>
                 </div>
@@ -1994,19 +2083,21 @@
                   <div
                     class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"
                   >
-                    <span>Finish: Pre-Stretched Spiral</span
-                    ><span>Density: Medium Full</span>
+                    <span>Color: Violet</span
+                    ><span>Style: Crossbody</span>
                   </div>
                   <p
                     class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2"
                   >
-                    Silky pre-stretched fibers with resilient spiral curlers
-                    that retain voluminous bounce.
+                    A vivid purple beaded pouch designed to carry your phone
+                    and small essentials in standout style.
                   </p>
                   <a
                     class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300"
-                    href="#reserve-concierge"
-                    ><span>Book This Signature Look</span
+                    href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20the%20Violet%20Beaded%20Crossbody."
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    ><span>Ask about this bag</span
                     ><span
                       class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300"
                       >north_east</span
@@ -2015,15 +2106,20 @@
                 </div>
               </div>
               <div
-                class="group relative flex flex-col rounded-xl overflow-hidden bg-surface-container-lowest border border-outline-variant/30 hover:border-primary/50 shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer"
+                aria-label="4 of 7"
+                aria-roledescription="slide"
+                class="women-bag-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl"
+                role="group"
               >
                 <div
                   class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container"
                 >
                   <img
+                    alt="Black beaded handbag with silver-tone circular handles"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    data-alt="Editorial look of full 30 inch raw virgin lace front wig install with soft Hollywood waves and invisible bleached knots hairline"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1BaE0Odv7lce3xaimXOhtEHn-SIcoH6ntXKHCGexPF_RPCX5TYPbL8ycAMEmMynPiv9VwbriozbveIaPx8ejScoH7J7hh9mUqN5w07z6CpFzbBH3ZR7BdRCh0IcTxp1ERK1KfzcuLDbMZ_1M1voIfqJmsowuAeLNlx3gpz4kJ8lFJ0mSaduh34vwa6sRVN0IK-cObUr5aS_HmVdNFIrglKv96HO9Uyl1Xwpx1Xts"
+                    data-alt="Structured black beaded handbag with decorative silver handles"
+                    loading="lazy"
+                    src="./image/bag4.jpg"
                   />
                   <div
                     class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"
@@ -2031,19 +2127,19 @@
                   <div class="absolute top-4 left-4">
                     <span
                       class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm transition-transform duration-300 group-hover:scale-105"
-                      >Look 04</span
+                      >Bag 04</span
                     >
                   </div>
                   <div class="absolute bottom-4 left-4 right-4 text-surface">
                     <p
                       class="font-headline-sm text-[20px] text-surface mb-1 group-hover:text-primary-fixed transition-colors duration-300"
                     >
-                      30" Custom Full Lace Melt
+                      Midnight Bead Handle Bag
                     </p>
                     <p
                       class="font-body-sm text-body-sm text-surface-dim font-light"
                     >
-                      $850 • 3.0 Hours
+                      Black beads • Silver-tone handles
                     </p>
                   </div>
                 </div>
@@ -2051,19 +2147,210 @@
                   <div
                     class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"
                   >
-                    <span>Lace: Swiss Ultra-Thin HD</span
-                    ><span>Origin: Raw Temple Hair</span>
+                    <span>Color: Midnight black</span
+                    ><span>Detail: Metal handles</span>
                   </div>
                   <p
                     class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2"
                   >
-                    Seamlessly melted lace with customized bleached knots,
-                    micro-plucked crown, and thermal waves.
+                    A sleek black statement bag finished with bold, sculptural
+                    silver-tone handles.
                   </p>
                   <a
                     class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300"
-                    href="#reserve-concierge"
-                    ><span>Book This Signature Look</span
+                    href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20the%20Midnight%20Bead%20Handle%20Bag."
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    ><span>Ask about this bag</span
+                    ><span
+                      class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300"
+                      >north_east</span
+                    ></a
+                  >
+                </div>
+              </div>
+              <div
+                aria-label="5 of 7"
+                aria-roledescription="slide"
+                class="women-bag-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl"
+                role="group"
+              >
+                <div
+                  class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container"
+                >
+                  <img
+                    alt="Structured pearl-white beaded handbag with a rounded handle"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    loading="lazy"
+                    src="./image/bag5.jpg"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"
+                  ></div>
+                  <div class="absolute top-4 left-4">
+                    <span
+                      class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm"
+                      >Bag 05</span
+                    >
+                  </div>
+                  <div class="absolute bottom-4 left-4 right-4 text-surface">
+                    <p
+                      class="font-headline-sm text-[20px] text-surface mb-1"
+                    >
+                      Pearl Bead Top-Handle
+                    </p>
+                    <p
+                      class="font-body-sm text-body-sm text-surface-dim font-light"
+                    >
+                      Pearl finish • Structured silhouette
+                    </p>
+                  </div>
+                </div>
+                <div class="p-5 flex flex-col gap-3">
+                  <div
+                    class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"
+                  >
+                    <span>Color: Pearl white</span
+                    ><span>Style: Top-handle</span>
+                  </div>
+                  <p
+                    class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2"
+                  >
+                    A luminous pearl-beaded bag with a timeless, polished shape
+                    for special occasions.
+                  </p>
+                  <a
+                    class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300"
+                    href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20the%20Pearl%20Bead%20Top-Handle%20Bag."
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    ><span>Ask about this bag</span
+                    ><span
+                      class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300"
+                      >north_east</span
+                    ></a
+                  >
+                </div>
+              </div>
+              <div
+                aria-label="6 of 7"
+                aria-roledescription="slide"
+                class="women-bag-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl"
+                role="group"
+              >
+                <div
+                  class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container"
+                >
+                  <img
+                    alt="Bright blue beaded mini handbag arranged on white fabric"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    loading="lazy"
+                    src="./image/bag6.jpg"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"
+                  ></div>
+                  <div class="absolute top-4 left-4">
+                    <span
+                      class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm"
+                      >Bag 06</span
+                    >
+                  </div>
+                  <div class="absolute bottom-4 left-4 right-4 text-surface">
+                    <p
+                      class="font-headline-sm text-[20px] text-surface mb-1"
+                    >
+                      Sapphire Beaded Mini
+                    </p>
+                    <p
+                      class="font-body-sm text-body-sm text-surface-dim font-light"
+                    >
+                      Cobalt blue • Sculpted handle
+                    </p>
+                  </div>
+                </div>
+                <div class="p-5 flex flex-col gap-3">
+                  <div
+                    class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"
+                  >
+                    <span>Color: Sapphire blue</span
+                    ><span>Detail: Geometric beads</span>
+                  </div>
+                  <p
+                    class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2"
+                  >
+                    A vivid blue statement bag with sparkling geometric beads
+                    and a sculpted handle.
+                  </p>
+                  <a
+                    class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300"
+                    href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20the%20Sapphire%20Beaded%20Mini%20Bag."
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    ><span>Ask about this bag</span
+                    ><span
+                      class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300"
+                      >north_east</span
+                    ></a
+                  >
+                </div>
+              </div>
+              <div
+                aria-label="7 of 7"
+                aria-roledescription="slide"
+                class="women-bag-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl"
+                role="group"
+              >
+                <div
+                  class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container"
+                >
+                  <img
+                    alt="Lavender beaded handbag displayed on a dark chair"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    loading="lazy"
+                    src="./image/bag7.jpg"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"
+                  ></div>
+                  <div class="absolute top-4 left-4">
+                    <span
+                      class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm"
+                      >Bag 07</span
+                    >
+                  </div>
+                  <div class="absolute bottom-4 left-4 right-4 text-surface">
+                    <p
+                      class="font-headline-sm text-[20px] text-surface mb-1"
+                    >
+                      Lavender Bead Statement Bag
+                    </p>
+                    <p
+                      class="font-body-sm text-body-sm text-surface-dim font-light"
+                    >
+                      Lilac beads • Sculpted silhouette
+                    </p>
+                  </div>
+                </div>
+                <div class="p-5 flex flex-col gap-3">
+                  <div
+                    class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"
+                  >
+                    <span>Color: Lavender</span
+                    ><span>Finish: Hand-beaded</span>
+                  </div>
+                  <p
+                    class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2"
+                  >
+                    A playful lavender bag with matching beaded handles and a
+                    standout textured finish.
+                  </p>
+                  <a
+                    class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300"
+                    href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20the%20Lavender%20Bead%20Statement%20Bag."
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    ><span>Ask about this bag</span
                     ><span
                       class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300"
                       >north_east</span
