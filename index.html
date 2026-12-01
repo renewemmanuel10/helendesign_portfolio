@@ -119,8 +119,16 @@
       .glam-hero {
         min-height: calc(100svh - 80px);
         background:
-          radial-gradient(circle at 12% 18%, rgba(198, 163, 106, 0.14), transparent 20rem),
-          radial-gradient(circle at 86% 78%, rgba(246, 185, 168, 0.12), transparent 18rem),
+          radial-gradient(
+            circle at 12% 18%,
+            rgba(198, 163, 106, 0.14),
+            transparent 20rem
+          ),
+          radial-gradient(
+            circle at 86% 78%,
+            rgba(246, 185, 168, 0.12),
+            transparent 18rem
+          ),
           #fef9f2;
         color: #1d1c17;
       }
@@ -131,10 +139,10 @@
         filter: blur(12px);
       }
       .glam-hero .orb-a {
-        background: rgba(198, 163, 106, 0.10);
+        background: rgba(198, 163, 106, 0.1);
       }
       .glam-hero .orb-b {
-        background: rgba(246, 185, 168, 0.10);
+        background: rgba(246, 185, 168, 0.1);
       }
       .glam-hero .spark {
         position: absolute;
@@ -156,7 +164,12 @@
         content: "";
         position: absolute;
         inset: 0;
-        background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.28) 48%, transparent 62%);
+        background: linear-gradient(
+          120deg,
+          transparent 35%,
+          rgba(255, 255, 255, 0.28) 48%,
+          transparent 62%
+        );
         transform: translateX(-120%);
         animation: glam-shine 5s ease-in-out infinite;
       }
@@ -174,27 +187,59 @@
         animation: glam-caret 0.8s steps(1) infinite;
       }
       @keyframes glam-rise {
-        from { opacity: 0; transform: translateY(18px); }
-        to { opacity: 1; transform: translateY(0); }
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
       @keyframes glam-letter {
-        from { opacity: 0; transform: translateY(0.5em); }
-        to { opacity: 1; transform: translateY(0); }
+        from {
+          opacity: 0;
+          transform: translateY(0.5em);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
       @keyframes glam-float {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-10px); }
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
       }
       @keyframes glam-spark {
-        0%, 100% { opacity: 0.25; transform: scale(0.75) rotate(0deg); }
-        50% { opacity: 1; transform: scale(1.12) rotate(12deg); }
+        0%,
+        100% {
+          opacity: 0.25;
+          transform: scale(0.75) rotate(0deg);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.12) rotate(12deg);
+        }
       }
       @keyframes glam-shine {
-        0%, 65% { transform: translateX(-120%); }
-        82%, 100% { transform: translateX(120%); }
+        0%,
+        65% {
+          transform: translateX(-120%);
+        }
+        82%,
+        100% {
+          transform: translateX(120%);
+        }
       }
       @keyframes glam-caret {
-        50% { opacity: 0; }
+        50% {
+          opacity: 0;
+        }
       }
       @media (max-width: 1023px) {
         .glam-hero {
@@ -455,8 +500,7 @@
           <div class="flex flex-col">
             <span
               class="font-headline-sm text-headline-sm tracking-tight text-on-surface uppercase leading-none"
-              >ELIANA
-              </span
+              >ELIANA </span
             ><span
               class="font-label-caps text-label-caps text-primary tracking-[0.25em] leading-tight uppercase"
               >Glow & Glam</span
@@ -587,9 +631,7 @@
        HERO SECTION: 2-Column Asymmetric Editorial Layout
        ========================================================================= -->
 
-        <section
-          class="glam-hero relative flex items-center overflow-hidden"
-        >
+        <section class="glam-hero relative flex items-center overflow-hidden">
           <div
             class="orb orb-a -left-32 top-0 h-[30rem] w-[30rem]"
             aria-hidden="true"
@@ -787,7 +829,12 @@
                 <p
                   class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-10 leading-relaxed"
                 >
-                  Discover a beautiful collection of premium beauty essentials, lip glosses, stylish hair accessories, handcrafted beads and exquisite jewellery. At Eliana Glow & Glam, we believe beauty is in the details. From enhancing your natural glow to adding a touch of elegance to your everyday style, we bring you quality, affordability and beauty in every piece.
+                  Discover a beautiful collection of premium beauty essentials,
+                  lip glosses, stylish hair accessories, handcrafted beads and
+                  exquisite jewellery. At Eliana Glow & Glam, we believe beauty
+                  is in the details. From enhancing your natural glow to adding
+                  a touch of elegance to your everyday style, we bring you
+                  quality, affordability and beauty in every piece.
                 </p>
                 <div class="flex flex-wrap items-center gap-5 mb-14">
                   <a
@@ -956,7 +1003,7 @@
                   class="relative w-full aspect-[4/3] overflow-hidden bg-surface-container"
                 >
                   <img
-                    class="w-full h-full object-center  group-hover:scale-105 transition-transform duration-500"
+                    class="w-full h-full object-center group-hover:scale-105 transition-transform duration-500"
                     data-alt="Close up high-end studio portrait of pristine waist length knotless braids on textured hair, warm studio lighting with champagne gold rim light, ultra crisp parting lines and high fashion editorial tone"
                     src="./image/knotless briads.jpg"
                   />
@@ -971,7 +1018,8 @@
                   <p
                     class="font-body-sm text-body-sm text-on-surface-variant mb-6 flex-1"
                   >
-                   Neat, pain-free braids that start without knots. Gentle on your scalp, long-lasting and gives a clean, natural finish.
+                    Neat, pain-free braids that start without knots. Gentle on
+                    your scalp, long-lasting and gives a clean, natural finish.
                   </p>
                   <a
                     class="inline-flex items-center text-primary font-label-md text-label-md group-hover:translate-x-1 transition-transform duration-300"
@@ -993,7 +1041,6 @@
                     data-alt="Editorial beauty shot of medium clean square box braids adorned with minimal metallic gold hair rings, luxury salon setting with marble and warm neutral tones"
                     src="./image/box briads.jpg"
                   />
-                  
                 </div>
                 <div class="p-6 flex flex-col flex-1">
                   <h3
@@ -1004,7 +1051,9 @@
                   <p
                     class="font-body-sm text-body-sm text-on-surface-variant mb-6 flex-1"
                   >
-                    Soft, free and beautiful braids with loose curly strands for that natural, bohemian vibe. Perfect for a classy but carefree look.
+                    Soft, free and beautiful braids with loose curly strands for
+                    that natural, bohemian vibe. Perfect for a classy but
+                    carefree look.
                   </p>
                   <a
                     class="inline-flex items-center text-primary font-label-md text-label-md group-hover:translate-x-1 transition-transform duration-300"
@@ -1036,7 +1085,9 @@
                   <p
                     class="font-body-sm text-body-sm text-on-surface-variant mb-6 flex-1"
                   >
-                   Full, soft and bouncy bohemian braids with a knotless finish. No pain, no tension, just a natural and luxurious look.
+                    Full, soft and bouncy bohemian braids with a knotless
+                    finish. No pain, no tension, just a natural and luxurious
+                    look.
                   </p>
                   <a
                     class="inline-flex items-center text-primary font-label-md text-label-md group-hover:translate-x-1 transition-transform duration-300"
@@ -1058,13 +1109,12 @@
                     data-alt="Overhead angled macro detail of sharp stitch braids with razor thin parting lines, flawless feed-in technique and glistening hair hydration, warm beige background"
                     src="./image/cornrows.jpg"
                   />
-                  
                 </div>
                 <div class="p-6 flex flex-col flex-1">
                   <h3
                     class="font-headline-sm text-headline-sm text-on-surface mb-2 group-hover:text-primary transition-colors duration-300"
                   >
-                  Cornrows
+                    Cornrows
                   </h3>
                   <p
                     class="font-body-sm text-body-sm text-on-surface-variant mb-6 flex-1"
@@ -1092,13 +1142,12 @@
                     data-alt="Editorial lookbook image of lush bohemian goddess twists with cascading loose curls, soft textured curls framing the face, shot against warm neutral linen fabric"
                     src="./image/Treading.jpg"
                   />
-                  
                 </div>
                 <div class="p-6 flex flex-col flex-1">
                   <h3
                     class="font-headline-sm text-headline-sm text-on-surface mb-2 group-hover:text-primary transition-colors duration-300"
                   >
-                   Treading
+                    Treading
                   </h3>
                   <p
                     class="font-body-sm text-body-sm text-on-surface-variant mb-6 flex-1"
@@ -1126,18 +1175,19 @@
                     data-alt="Macro portrait of invisible HD lace wig hairline melt, ultra natural scalp appearance with hand plucked edges, high fashion magazine studio lighting"
                     src="./image/didi.jpg"
                   />
-                  
                 </div>
                 <div class="p-6 flex flex-col flex-1">
                   <h3
                     class="font-headline-sm text-headline-sm text-on-surface mb-2 group-hover:text-primary transition-colors duration-300"
                   >
-                   Didi
+                    Didi
                   </h3>
                   <p
                     class="font-body-sm text-body-sm text-on-surface-variant mb-6 flex-1"
                   >
-                    A neat, classic and protective style that keeps your hair well packed and tidy. Simple, beautiful and perfect for everyday or any occasion.
+                    A neat, classic and protective style that keeps your hair
+                    well packed and tidy. Simple, beautiful and perfect for
+                    everyday or any occasion.
                   </p>
                   <a
                     class="inline-flex items-center text-primary font-label-md text-label-md group-hover:translate-x-1 transition-transform duration-300"
@@ -1148,8 +1198,8 @@
                   >
                 </div>
               </div>
-            
-                 <div
+
+              <div
                 class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300 flex flex-col group border border-outline-variant/20 hover:border-primary/40 cursor-pointer"
               >
                 <div
@@ -1160,18 +1210,19 @@
                     data-alt="Macro portrait of invisible HD lace wig hairline melt, ultra natural scalp appearance with hand plucked edges, high fashion magazine studio lighting"
                     src="./image/Natural Twist.jpg"
                   />
-                  
                 </div>
                 <div class="p-6 flex flex-col flex-1">
                   <h3
                     class="font-headline-sm text-headline-sm text-on-surface mb-2 group-hover:text-primary transition-colors duration-300"
                   >
-                 Natural twist
+                    Natural twist
                   </h3>
                   <p
                     class="font-body-sm text-body-sm text-on-surface-variant mb-6 flex-1"
                   >
-                   A simple, neat and protective twist style that keeps your natural hair healthy. Lightweight, easy to carry and perfect for everyday slay.
+                    A simple, neat and protective twist style that keeps your
+                    natural hair healthy. Lightweight, easy to carry and perfect
+                    for everyday slay.
                   </p>
                   <a
                     class="inline-flex items-center text-primary font-label-md text-label-md group-hover:translate-x-1 transition-transform duration-300"
@@ -1182,7 +1233,6 @@
                   >
                 </div>
               </div>
-              
             </div>
           </div>
         </section>
@@ -2107,14 +2157,13 @@
                   <div
                     class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"
                   >
-                    <span>Color: Violet</span
-                    ><span>Style: Crossbody</span>
+                    <span>Color: Violet</span><span>Style: Crossbody</span>
                   </div>
                   <p
                     class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2"
                   >
-                    A vivid purple beaded pouch designed to carry your phone
-                    and small essentials in standout style.
+                    A vivid purple beaded pouch designed to carry your phone and
+                    small essentials in standout style.
                   </p>
                   <a
                     class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300"
@@ -2218,9 +2267,7 @@
                     >
                   </div>
                   <div class="absolute bottom-4 left-4 right-4 text-surface">
-                    <p
-                      class="font-headline-sm text-[20px] text-surface mb-1"
-                    >
+                    <p class="font-headline-sm text-[20px] text-surface mb-1">
                       Pearl Bead Top-Handle
                     </p>
                     <p
@@ -2281,9 +2328,7 @@
                     >
                   </div>
                   <div class="absolute bottom-4 left-4 right-4 text-surface">
-                    <p
-                      class="font-headline-sm text-[20px] text-surface mb-1"
-                    >
+                    <p class="font-headline-sm text-[20px] text-surface mb-1">
                       Sapphire Beaded Mini
                     </p>
                     <p
@@ -2344,9 +2389,7 @@
                     >
                   </div>
                   <div class="absolute bottom-4 left-4 right-4 text-surface">
-                    <p
-                      class="font-headline-sm text-[20px] text-surface mb-1"
-                    >
+                    <p class="font-headline-sm text-[20px] text-surface mb-1">
                       Lavender Bead Statement Bag
                     </p>
                     <p
@@ -2360,8 +2403,7 @@
                   <div
                     class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"
                   >
-                    <span>Color: Lavender</span
-                    ><span>Finish: Hand-beaded</span>
+                    <span>Color: Lavender</span><span>Finish: Hand-beaded</span>
                   </div>
                   <p
                     class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2"
@@ -2499,7 +2541,11 @@
                   <p
                     class="font-subhead-lg text-subhead-lg italic text-on-surface leading-relaxed"
                   >
-                    “Every woman deserves to feel beautiful, confident, and effortlessly stylish. At Eliana Glow & Glam, we bring beauty, creativity, and elegance together through carefully selected products and unique accessories that make every moment feel special.”
+                    “Every woman deserves to feel beautiful, confident, and
+                    effortlessly stylish. At Eliana Glow & Glam, we bring
+                    beauty, creativity, and elegance together through carefully
+                    selected products and unique accessories that make every
+                    moment feel special.”
                   </p>
                   <p
                     class="font-label-caps text-label-caps text-primary uppercase mt-3 tracking-widest"
@@ -2581,19 +2627,6 @@
                   data-alt="Editorial look of waist length bohemian knotless braids with rich caramel curls falling over draped ecru silk blouse"
                   src="./image/show_1.jpg"
                 />
-                <div
-                  class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"
-                >
-                  <span
-                    class="text-primary-fixed font-label-caps text-label-caps uppercase"
-                    >Boho Knotless</span
-                  >
-                  <p
-                    class="font-headline-sm text-[20px] text-surface font-serif"
-                  >
-                    Caramel Cascade
-                  </p>
-                </div>
               </div>
               <div
                 class="group relative rounded-xl overflow-hidden aspect-[4/5] bg-surface-container border border-transparent hover:border-primary/50 shadow-md hover:shadow-2xl hover:scale-105 transition-all duration-500 cursor-pointer"
@@ -2603,19 +2636,6 @@
                   data-alt="Geometric radial cornrow pattern with curved feed in technique leading into a high braided ponytail, minimalist luxury aesthetic"
                   src="./image/show_2.jpg"
                 />
-                <div
-                  class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"
-                >
-                  <span
-                    class="text-primary-fixed font-label-caps text-label-caps uppercase"
-                    >Cornrow Couture</span
-                  >
-                  <p
-                    class="font-headline-sm text-[20px] text-surface font-serif"
-                  >
-                    Radial Crown Ponytail
-                  </p>
-                </div>
               </div>
               <div
                 class="group relative rounded-xl overflow-hidden aspect-[4/5] bg-surface-container border border-transparent hover:border-primary/50 shadow-md hover:shadow-2xl hover:scale-105 transition-all duration-500 cursor-pointer"
@@ -2625,19 +2645,6 @@
                   data-alt="Flawless HD lace frontal unit styled in luxurious soft waves, flawless scalp illusion with natural density hairline"
                   src="./image/show_3.jpg"
                 />
-                <div
-                  class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"
-                >
-                  <span
-                    class="text-primary-fixed font-label-caps text-label-caps uppercase"
-                    >Bespoke Wigs</span
-                  >
-                  <p
-                    class="font-headline-sm text-[20px] text-surface font-serif"
-                  >
-                    Ultra-HD Wave Melt
-                  </p>
-                </div>
               </div>
               <div
                 class="group relative rounded-xl overflow-hidden aspect-[4/5] bg-surface-container border border-transparent hover:border-primary/50 shadow-md hover:shadow-2xl hover:scale-105 transition-all duration-500 cursor-pointer"
@@ -2647,19 +2654,6 @@
                   data-alt="Goddess passion twists with delicate curly ends and gold cuff accents on woman in luxury studio setting"
                   src="./image/show_4.jpg"
                 />
-                <div
-                  class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"
-                >
-                  <span
-                    class="text-primary-fixed font-label-caps text-label-caps uppercase"
-                    >Protective Twists</span
-                  >
-                  <p
-                    class="font-headline-sm text-[20px] text-surface font-serif"
-                  >
-                    Goddess Cloud Twists
-                  </p>
-                </div>
               </div>
               <div
                 class="group relative rounded-xl overflow-hidden aspect-[4/5] bg-surface-container border border-transparent hover:border-primary/50 shadow-md hover:shadow-2xl hover:scale-105 transition-all duration-500 cursor-pointer"
@@ -2669,19 +2663,6 @@
                   data-alt="Model with lustrous silk press straight hair demonstrating incredible shine and natural density, studio rim light"
                   src="./image/show_5.jpg"
                 />
-                <div
-                  class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"
-                >
-                  <span
-                    class="text-primary-fixed font-label-caps text-label-caps uppercase"
-                    >Thermal Care</span
-                  >
-                  <p
-                    class="font-headline-sm text-[20px] text-surface font-serif"
-                  >
-                    Botanical Silk Press
-                  </p>
-                </div>
               </div>
               <div
                 class="group relative rounded-xl overflow-hidden aspect-[4/5] bg-surface-container border border-transparent hover:border-primary/50 shadow-md hover:shadow-2xl hover:scale-105 transition-all duration-500 cursor-pointer"
@@ -2691,19 +2672,6 @@
                   data-alt="Close up view of clean square parting and waist-length jumbo knotless braids adorned with champagne gold rings and jewelry"
                   src="./image/show_6.jpg"
                 />
-                <div
-                  class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"
-                >
-                  <span
-                    class="text-primary-fixed font-label-caps text-label-caps uppercase"
-                    >Precision Braids</span
-                  >
-                  <p
-                    class="font-headline-sm text-[20px] text-surface font-serif"
-                  >
-                    Jumbo Golden Knotless
-                  </p>
-                </div>
               </div>
               <div
                 class="group relative rounded-xl overflow-hidden aspect-[4/5] bg-surface-container border border-transparent hover:border-primary/50 shadow-md hover:shadow-2xl hover:scale-105 transition-all duration-500 cursor-pointer"
@@ -2713,7 +2681,7 @@
                   data-alt="Close up view of clean square parting and waist-length jumbo knotless braids adorned with champagne gold rings and jewelry"
                   src="./image/show_7.jpg"
                 />
-                <div
+                <!-- <div
                   class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"
                 >
                   <span
@@ -2725,7 +2693,7 @@
                   >
                     Jumbo Golden Knotless
                   </p>
-                </div>
+                </div> -->
               </div>
             </div>
           </div>
@@ -2749,13 +2717,16 @@
                   >THE ELIANA GLOW & GLAM EXPERIENCE</span
                 >
                 <h2 class="font-headline-lg text-headline-lg text-on-surface">
-               The Beauty & Elegance Standard
+                  The Beauty & Elegance Standard
                 </h2>
               </div>
               <p
                 class="font-body-md text-body-md text-on-surface-variant max-w-md"
               >
-               We believe beauty should be accessible, effortless and affordable. Our goal is to help you express your style and confidence through carefully selected beauty products and accessories.
+                We believe beauty should be accessible, effortless and
+                affordable. Our goal is to help you express your style and
+                confidence through carefully selected beauty products and
+                accessories.
               </p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -2770,12 +2741,13 @@
                 <h3
                   class="font-headline-sm text-[20px] text-on-surface group-hover:text-primary mb-3 transition-colors duration-300"
                 >
-                Quality You Can Trust
+                  Quality You Can Trust
                 </h3>
                 <p
                   class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed"
                 >
-                  Beautifully selected products that combine quality, style and value to give you a satisfying shopping experience.
+                  Beautifully selected products that combine quality, style and
+                  value to give you a satisfying shopping experience.
                 </p>
               </div>
               <div
@@ -2794,7 +2766,9 @@
                 <p
                   class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed"
                 >
-                  Looking good shouldn’t cost a fortune. We make beauty and fashion accessories affordable without compromising on quality.
+                  Looking good shouldn’t cost a fortune. We make beauty and
+                  fashion accessories affordable without compromising on
+                  quality.
                 </p>
               </div>
               <div
@@ -2810,12 +2784,14 @@
                 <h3
                   class="font-headline-sm text-[20px] text-on-surface group-hover:text-primary mb-3 transition-colors duration-300"
                 >
-               Unique & Stylish Collections
+                  Unique & Stylish Collections
                 </h3>
                 <p
                   class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed"
                 >
-                  From lip gloss and lip oils to handmade beads, jewelry and hair accessories, we bring you beautiful pieces to complement your style.
+                  From lip gloss and lip oils to handmade beads, jewelry and
+                  hair accessories, we bring you beautiful pieces to complement
+                  your style.
                 </p>
               </div>
               <div
@@ -2831,12 +2807,13 @@
                 <h3
                   class="font-headline-sm text-[20px] text-on-surface group-hover:text-primary mb-3 transition-colors duration-300"
                 >
-                   Nationwide Delivery
+                  Nationwide Delivery
                 </h3>
                 <p
                   class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed"
                 >
-                 Wherever you are in Nigeria, you can shop with us and have your favourite items delivered right to your doorstep
+                  Wherever you are in Nigeria, you can shop with us and have
+                  your favourite items delivered right to your doorstep
                 </p>
               </div>
             </div>
@@ -2896,10 +2873,11 @@
                 <p
                   class="font-body-md text-body-md text-on-surface mb-8 italic flex-1 leading-relaxed"
                 >
-                  “I have had braids all over the world, but Simone is in a
-                  class of her own. Not a single second of edge pulling,
-                  completely painless, and my boho curls stayed pristine for
-                  seven weeks.”
+                  “About Eliana Glow & Glam, I will say is that the customer
+                  service is top-notch and the little gifts added to my orders
+                  means a lot. Also her products are very good and I am not just
+                  given the product after delivery but if I am also taught on
+                  the best way to apply them.Praise Abimbola.”
                 </p>
                 <div
                   class="flex items-center gap-4 pt-4 border-t border-outline-variant/20"
@@ -2917,12 +2895,12 @@
                     <p
                       class="font-label-md text-label-md text-on-surface font-medium group-hover:text-primary transition-colors duration-300"
                     >
-                      Camilla Sterling
+                     Praise Abimbola
                     </p>
                     <p
                       class="font-body-sm text-body-sm text-on-surface-variant"
                     >
-                      London, UK • Knotless Patron
+                      Ogbomoso, Oyo• Knotless Patron
                     </p>
                   </div>
                 </div>
@@ -3223,17 +3201,17 @@
               <li
                 class="hover:text-on-surface transition-colors cursor-pointer"
               >
-               Handmade Beads & Beaded Accessories 
+                Handmade Beads & Beaded Accessories
               </li>
               <li
                 class="hover:text-on-surface transition-colors cursor-pointer"
               >
-                Hair Accessories & Styling Pieces 
+                Hair Accessories & Styling Pieces
               </li>
               <li
                 class="hover:text-on-surface transition-colors cursor-pointer"
               >
-               Fashion Jewelry & Accessories 
+                Fashion Jewelry & Accessories
               </li>
               <li>
                 <a
