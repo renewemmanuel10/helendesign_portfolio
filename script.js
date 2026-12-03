@@ -52,6 +52,54 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  const revealTracks = document.querySelectorAll(
+    "#male-beaded-necklaces [data-carousel-track], #unisex-hand-bead [data-carousel-track]",
+  );
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  );
+  if (
+    revealTracks.length &&
+    !reducedMotion.matches &&
+    "IntersectionObserver" in window
+  ) {
+    revealTracks.forEach((track) => {
+      const cards = track.querySelectorAll(
+        ".male-necklace-card, .unisex-bead-card",
+      );
+      if (!cards.length) return;
+
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove("is-reveal-pending");
+              entry.target.classList.add("is-revealed");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { root: track, threshold: 0.2 },
+      );
+
+      reducedMotion.addEventListener("change", () => {
+        if (reducedMotion.matches) {
+          revealObserver.disconnect();
+          cards.forEach((card) => {
+            card.classList.remove("is-reveal-pending");
+            card.classList.add("is-revealed");
+          });
+        }
+      });
+
+      cards.forEach((card, index) => {
+        card.style.setProperty("--reveal-delay", `${(index % 3) * 90}ms`);
+        card.classList.add("is-reveal-pending");
+        revealObserver.observe(card);
+      });
+    });
+  }
+
   document.querySelectorAll("[data-carousel]").forEach((carousel) => {
     const track = carousel.querySelector("[data-carousel-track]");
     const previousButton = carousel.querySelector("[data-carousel-previous]");
