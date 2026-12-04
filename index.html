@@ -50,7 +50,7 @@
       .women-bag-track,
       .female-bead-track,
       .male-necklace-track,
-      .unisex-bead-track {
+      .male-female-bead-track {
         display: flex;
         gap: 1.5rem;
         overflow-x: auto;
@@ -63,38 +63,38 @@
       .women-bag-track::-webkit-scrollbar,
       .female-bead-track::-webkit-scrollbar,
       .male-necklace-track::-webkit-scrollbar,
-      .unisex-bead-track::-webkit-scrollbar {
+      .male-female-bead-track::-webkit-scrollbar {
         display: none;
       }
       .men-beads-card,
       .women-bag-card,
       .female-bead-card,
       .male-necklace-card,
-      .unisex-bead-card {
+      .male-female-bead-card {
         flex: 0 0 100%;
         scroll-snap-align: start;
       }
       .male-necklace-card.is-reveal-pending,
       .male-necklace-card.is-revealed,
-      .unisex-bead-card.is-reveal-pending,
-      .unisex-bead-card.is-revealed {
+      .male-female-bead-card.is-reveal-pending,
+      .male-female-bead-card.is-revealed {
         transition:
           opacity 700ms ease var(--reveal-delay, 0ms),
           transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1)
             var(--reveal-delay, 0ms);
       }
       .male-necklace-card.is-reveal-pending,
-      .unisex-bead-card.is-reveal-pending {
+      .male-female-bead-card.is-reveal-pending {
         opacity: 0;
         transform: translate3d(0, 28px, 0) scale(0.98);
       }
       .male-necklace-card.is-reveal-pending:focus-within,
-      .unisex-bead-card.is-reveal-pending:focus-within {
+      .male-female-bead-card.is-reveal-pending:focus-within {
         opacity: 1;
         transform: none;
       }
       .male-necklace-card.is-revealed,
-      .unisex-bead-card.is-revealed {
+      .male-female-bead-card.is-revealed {
         opacity: 1;
         transform: translate3d(0, 0, 0) scale(1);
       }
@@ -103,7 +103,7 @@
         .women-bag-card,
         .female-bead-card,
         .male-necklace-card,
-        .unisex-bead-card {
+        .male-female-bead-card {
           flex-basis: calc((100% - 1.5rem) / 2);
         }
       }
@@ -112,7 +112,7 @@
         .women-bag-card,
         .female-bead-card,
         .male-necklace-card,
-        .unisex-bead-card {
+        .male-female-bead-card {
           flex-basis: calc((100% - 3rem) / 3);
         }
       }
@@ -152,13 +152,13 @@
         .women-bag-track,
         .female-bead-track,
         .male-necklace-track,
-        .unisex-bead-track {
+        .male-female-bead-track {
           scroll-behavior: auto;
         }
         .male-necklace-card.is-reveal-pending,
         .male-necklace-card.is-revealed,
-        .unisex-bead-card.is-reveal-pending,
-        .unisex-bead-card.is-revealed {
+        .male-female-bead-card.is-reveal-pending,
+        .male-female-bead-card.is-revealed {
           opacity: 1;
           transform: none;
           transition: none;
@@ -3081,14 +3081,14 @@
         </section>
 
         <!-- =========================================================================
-       UNISEX HAND BEAD COLLECTION
+       MALE AND FEMALE HAND-BEAD COLLECTION
        ========================================================================= -->
         <section
-          aria-label="Unisex hand bead collection"
+          aria-label="Male and female hand-bead collection"
           aria-roledescription="carousel"
           class="w-full bg-surface py-20 lg:py-28"
           data-carousel
-          id="unisex-hand-bead"
+          id="male-female-hand-bead"
         >
           <div
             class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin"
@@ -3099,17 +3099,17 @@
               <div class="max-w-2xl">
                 <span
                   class="mb-3 block font-label-caps text-label-caps uppercase tracking-[0.25em] text-primary"
-                  >Designed for everyone</span
+                  >Hand-bead designs for all</span
                 >
                 <h2
                   class="mb-4 font-headline-lg text-headline-lg text-on-surface"
                 >
-                  Unisex Hand Bead
+                  Male & Female Hand-Bead Collection
                 </h2>
                 <p class="font-body-md text-body-md text-on-surface-variant">
-                  Explore handcrafted bead designs made to be enjoyed by
-                  everyone. Scroll through the collection to reveal each piece
-                  and ask us about a favorite.
+                  Explore handcrafted hand-bead designs for men and women.
+                  Scroll through the collection to reveal each piece and ask
+                  us about a favorite.
                 </p>
               </div>
               <div class="flex items-center gap-3">
@@ -3121,7 +3121,7 @@
                 >
                 <button
                   aria-label="Previous designs"
-                  aria-controls="unisex-bead-track"
+                  aria-controls="male-female-bead-track"
                   class="flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-surface text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   data-carousel-previous
                   type="button"
@@ -3132,7 +3132,7 @@
                 </button>
                 <button
                   aria-label="Pause automatic carousel"
-                  aria-controls="unisex-bead-track"
+                  aria-controls="male-female-bead-track"
                   aria-pressed="false"
                   class="flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-surface text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
                   data-carousel-toggle
@@ -3147,7 +3147,7 @@
                 </button>
                 <button
                   aria-label="Next designs"
-                  aria-controls="unisex-bead-track"
+                  aria-controls="male-female-bead-track"
                   class="flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-surface text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   data-carousel-next
                   type="button"
@@ -3159,218 +3159,218 @@
               </div>
             </div>
             <div
-              aria-label="Unisex hand bead designs"
-              class="unisex-bead-track"
+              aria-label="Male and female hand-bead designs"
+              class="male-female-bead-track"
               data-carousel-track
-              id="unisex-bead-track"
+              id="male-female-bead-track"
               tabindex="0"
             >
-              <div aria-label="1 of 16" aria-roledescription="slide" class="unisex-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
+              <div aria-label="1 of 16" aria-roledescription="slide" class="male-female-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
                 <div class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container">
-                  <img alt="Unisex hand bead design 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/unisex_1.jpg" />
+                  <img alt="Male and female hand-bead design 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/male_female_hand_bead_1.jpg" />
                   <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                   <div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm">Design 01</span></div>
-                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Unisex Hand Bead 01</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
+                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Male & Female Hand-Bead 01</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
                 </div>
                 <div class="p-5 flex flex-col gap-3">
-                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Unisex</span><span>Style: Hand-beaded</span></div>
-                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our unisex collection.</p>
-                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Unisex%20Hand%20Bead%2001." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Male & Female</span><span>Style: Hand-beaded</span></div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our male and female hand-bead collection.</p>
+                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Male%20%26%20Female%20Hand-Bead%2001." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
                 </div>
               </div>
-              <div aria-label="2 of 16" aria-roledescription="slide" class="unisex-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
+              <div aria-label="2 of 16" aria-roledescription="slide" class="male-female-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
                 <div class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container">
-                  <img alt="Unisex hand bead design 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/unisex_2.jpg" />
+                  <img alt="Male and female hand-bead design 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/male_female_hand_bead_2.jpg" />
                   <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                   <div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm">Design 02</span></div>
-                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Unisex Hand Bead 02</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
+                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Male & Female Hand-Bead 02</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
                 </div>
                 <div class="p-5 flex flex-col gap-3">
-                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Unisex</span><span>Style: Hand-beaded</span></div>
-                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our unisex collection.</p>
-                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Unisex%20Hand%20Bead%2002." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Male & Female</span><span>Style: Hand-beaded</span></div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our male and female hand-bead collection.</p>
+                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Male%20%26%20Female%20Hand-Bead%2002." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
                 </div>
               </div>
-              <div aria-label="3 of 16" aria-roledescription="slide" class="unisex-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
+              <div aria-label="3 of 16" aria-roledescription="slide" class="male-female-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
                 <div class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container">
-                  <img alt="Unisex hand bead design 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/unisex_3.jpg" />
+                  <img alt="Male and female hand-bead design 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/male_female_hand_bead_3.jpg" />
                   <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                   <div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm">Design 03</span></div>
-                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Unisex Hand Bead 03</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
+                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Male & Female Hand-Bead 03</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
                 </div>
                 <div class="p-5 flex flex-col gap-3">
-                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Unisex</span><span>Style: Hand-beaded</span></div>
-                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our unisex collection.</p>
-                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Unisex%20Hand%20Bead%2003." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Male & Female</span><span>Style: Hand-beaded</span></div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our male and female hand-bead collection.</p>
+                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Male%20%26%20Female%20Hand-Bead%2003." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
                 </div>
               </div>
-              <div aria-label="4 of 16" aria-roledescription="slide" class="unisex-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
+              <div aria-label="4 of 16" aria-roledescription="slide" class="male-female-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
                 <div class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container">
-                  <img alt="Unisex hand bead design 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/unisex_4.jpg" />
+                  <img alt="Male and female hand-bead design 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/male_female_hand_bead_4.jpg" />
                   <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                   <div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm">Design 04</span></div>
-                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Unisex Hand Bead 04</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
+                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Male & Female Hand-Bead 04</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
                 </div>
                 <div class="p-5 flex flex-col gap-3">
-                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Unisex</span><span>Style: Hand-beaded</span></div>
-                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our unisex collection.</p>
-                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Unisex%20Hand%20Bead%2004." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Male & Female</span><span>Style: Hand-beaded</span></div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our male and female hand-bead collection.</p>
+                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Male%20%26%20Female%20Hand-Bead%2004." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
                 </div>
               </div>
-              <div aria-label="5 of 16" aria-roledescription="slide" class="unisex-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
+              <div aria-label="5 of 16" aria-roledescription="slide" class="male-female-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
                 <div class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container">
-                  <img alt="Unisex hand bead design 5" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/unisex_5.jpg" />
+                  <img alt="Male and female hand-bead design 5" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/male_female_hand_bead_5.jpg" />
                   <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                   <div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm">Design 05</span></div>
-                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Unisex Hand Bead 05</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
+                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Male & Female Hand-Bead 05</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
                 </div>
                 <div class="p-5 flex flex-col gap-3">
-                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Unisex</span><span>Style: Hand-beaded</span></div>
-                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our unisex collection.</p>
-                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Unisex%20Hand%20Bead%2005." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Male & Female</span><span>Style: Hand-beaded</span></div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our male and female hand-bead collection.</p>
+                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Male%20%26%20Female%20Hand-Bead%2005." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
                 </div>
               </div>
-              <div aria-label="6 of 16" aria-roledescription="slide" class="unisex-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
+              <div aria-label="6 of 16" aria-roledescription="slide" class="male-female-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
                 <div class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container">
-                  <img alt="Unisex hand bead design 6" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/unisex_6.jpg" />
+                  <img alt="Male and female hand-bead design 6" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/male_female_hand_bead_6.jpg" />
                   <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                   <div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm">Design 06</span></div>
-                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Unisex Hand Bead 06</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
+                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Male & Female Hand-Bead 06</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
                 </div>
                 <div class="p-5 flex flex-col gap-3">
-                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Unisex</span><span>Style: Hand-beaded</span></div>
-                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our unisex collection.</p>
-                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Unisex%20Hand%20Bead%2006." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Male & Female</span><span>Style: Hand-beaded</span></div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our male and female hand-bead collection.</p>
+                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Male%20%26%20Female%20Hand-Bead%2006." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
                 </div>
               </div>
-              <div aria-label="7 of 16" aria-roledescription="slide" class="unisex-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
+              <div aria-label="7 of 16" aria-roledescription="slide" class="male-female-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
                 <div class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container">
-                  <img alt="Unisex hand bead design 7" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/unisex_7.jpg" />
+                  <img alt="Male and female hand-bead design 7" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/male_female_hand_bead_7.jpg" />
                   <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                   <div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm">Design 07</span></div>
-                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Unisex Hand Bead 07</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
+                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Male & Female Hand-Bead 07</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
                 </div>
                 <div class="p-5 flex flex-col gap-3">
-                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Unisex</span><span>Style: Hand-beaded</span></div>
-                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our unisex collection.</p>
-                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Unisex%20Hand%20Bead%2007." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Male & Female</span><span>Style: Hand-beaded</span></div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our male and female hand-bead collection.</p>
+                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Male%20%26%20Female%20Hand-Bead%2007." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
                 </div>
               </div>
-              <div aria-label="8 of 16" aria-roledescription="slide" class="unisex-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
+              <div aria-label="8 of 16" aria-roledescription="slide" class="male-female-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
                 <div class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container">
-                  <img alt="Unisex hand bead design 8" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/unisex_8.jpg" />
+                  <img alt="Male and female hand-bead design 8" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/male_female_hand_bead_8.jpg" />
                   <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                   <div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm">Design 08</span></div>
-                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Unisex Hand Bead 08</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
+                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Male & Female Hand-Bead 08</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
                 </div>
                 <div class="p-5 flex flex-col gap-3">
-                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Unisex</span><span>Style: Hand-beaded</span></div>
-                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our unisex collection.</p>
-                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Unisex%20Hand%20Bead%2008." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Male & Female</span><span>Style: Hand-beaded</span></div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our male and female hand-bead collection.</p>
+                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Male%20%26%20Female%20Hand-Bead%2008." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
                 </div>
               </div>
-              <div aria-label="9 of 16" aria-roledescription="slide" class="unisex-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
+              <div aria-label="9 of 16" aria-roledescription="slide" class="male-female-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
                 <div class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container">
-                  <img alt="Unisex hand bead design 9" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/unisex_9.jpg" />
+                  <img alt="Male and female hand-bead design 9" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/male_female_hand_bead_9.jpg" />
                   <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                   <div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm">Design 09</span></div>
-                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Unisex Hand Bead 09</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
+                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Male & Female Hand-Bead 09</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
                 </div>
                 <div class="p-5 flex flex-col gap-3">
-                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Unisex</span><span>Style: Hand-beaded</span></div>
-                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our unisex collection.</p>
-                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Unisex%20Hand%20Bead%2009." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Male & Female</span><span>Style: Hand-beaded</span></div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our male and female hand-bead collection.</p>
+                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Male%20%26%20Female%20Hand-Bead%2009." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
                 </div>
               </div>
-              <div aria-label="10 of 16" aria-roledescription="slide" class="unisex-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
+              <div aria-label="10 of 16" aria-roledescription="slide" class="male-female-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
                 <div class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container">
-                  <img alt="Unisex hand bead design 10" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/unisex_10.jpg" />
+                  <img alt="Male and female hand-bead design 10" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/male_female_hand_bead_10.jpg" />
                   <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                   <div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm">Design 10</span></div>
-                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Unisex Hand Bead 10</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
+                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Male & Female Hand-Bead 10</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
                 </div>
                 <div class="p-5 flex flex-col gap-3">
-                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Unisex</span><span>Style: Hand-beaded</span></div>
-                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our unisex collection.</p>
-                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Unisex%20Hand%20Bead%2010." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Male & Female</span><span>Style: Hand-beaded</span></div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our male and female hand-bead collection.</p>
+                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Male%20%26%20Female%20Hand-Bead%2010." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
                 </div>
               </div>
-              <div aria-label="11 of 16" aria-roledescription="slide" class="unisex-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
+              <div aria-label="11 of 16" aria-roledescription="slide" class="male-female-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
                 <div class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container">
-                  <img alt="Unisex hand bead design 11" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/unisex_11.jpg" />
+                  <img alt="Male and female hand-bead design 11" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/male_female_hand_bead_11.jpg" />
                   <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                   <div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm">Design 11</span></div>
-                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Unisex Hand Bead 11</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
+                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Male & Female Hand-Bead 11</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
                 </div>
                 <div class="p-5 flex flex-col gap-3">
-                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Unisex</span><span>Style: Hand-beaded</span></div>
-                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our unisex collection.</p>
-                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Unisex%20Hand%20Bead%2011." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Male & Female</span><span>Style: Hand-beaded</span></div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our male and female hand-bead collection.</p>
+                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Male%20%26%20Female%20Hand-Bead%2011." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
                 </div>
               </div>
-              <div aria-label="12 of 16" aria-roledescription="slide" class="unisex-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
+              <div aria-label="12 of 16" aria-roledescription="slide" class="male-female-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
                 <div class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container">
-                  <img alt="Unisex hand bead design 12" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/unisex_12.jpg" />
+                  <img alt="Male and female hand-bead design 12" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/male_female_hand_bead_12.jpg" />
                   <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                   <div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm">Design 12</span></div>
-                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Unisex Hand Bead 12</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
+                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Male & Female Hand-Bead 12</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
                 </div>
                 <div class="p-5 flex flex-col gap-3">
-                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Unisex</span><span>Style: Hand-beaded</span></div>
-                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our unisex collection.</p>
-                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Unisex%20Hand%20Bead%2012." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Male & Female</span><span>Style: Hand-beaded</span></div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our male and female hand-bead collection.</p>
+                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Male%20%26%20Female%20Hand-Bead%2012." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
                 </div>
               </div>
-              <div aria-label="13 of 16" aria-roledescription="slide" class="unisex-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
+              <div aria-label="13 of 16" aria-roledescription="slide" class="male-female-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
                 <div class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container">
-                  <img alt="Unisex hand bead design 13" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/unisex_13.jpg" />
+                  <img alt="Male and female hand-bead design 13" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/male_female_hand_bead_13.jpg" />
                   <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                   <div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm">Design 13</span></div>
-                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Unisex Hand Bead 13</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
+                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Male & Female Hand-Bead 13</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
                 </div>
                 <div class="p-5 flex flex-col gap-3">
-                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Unisex</span><span>Style: Hand-beaded</span></div>
-                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our unisex collection.</p>
-                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Unisex%20Hand%20Bead%2013." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Male & Female</span><span>Style: Hand-beaded</span></div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our male and female hand-bead collection.</p>
+                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Male%20%26%20Female%20Hand-Bead%2013." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
                 </div>
               </div>
-              <div aria-label="14 of 16" aria-roledescription="slide" class="unisex-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
+              <div aria-label="14 of 16" aria-roledescription="slide" class="male-female-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
                 <div class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container">
-                  <img alt="Unisex hand bead design 14" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/unisex_14.jpg" />
+                  <img alt="Male and female hand-bead design 14" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/male_female_hand_bead_14.jpg" />
                   <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                   <div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm">Design 14</span></div>
-                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Unisex Hand Bead 14</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
+                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Male & Female Hand-Bead 14</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
                 </div>
                 <div class="p-5 flex flex-col gap-3">
-                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Unisex</span><span>Style: Hand-beaded</span></div>
-                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our unisex collection.</p>
-                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Unisex%20Hand%20Bead%2014." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Male & Female</span><span>Style: Hand-beaded</span></div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our male and female hand-bead collection.</p>
+                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Male%20%26%20Female%20Hand-Bead%2014." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
                 </div>
               </div>
-              <div aria-label="15 of 16" aria-roledescription="slide" class="unisex-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
+              <div aria-label="15 of 16" aria-roledescription="slide" class="male-female-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
                 <div class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container">
-                  <img alt="Unisex hand bead design 15" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/unisex_15.jpg" />
+                  <img alt="Male and female hand-bead design 15" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/male_female_hand_bead_15.jpg" />
                   <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                   <div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm">Design 15</span></div>
-                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Unisex Hand Bead 15</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
+                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Male & Female Hand-Bead 15</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
                 </div>
                 <div class="p-5 flex flex-col gap-3">
-                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Unisex</span><span>Style: Hand-beaded</span></div>
-                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our unisex collection.</p>
-                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Unisex%20Hand%20Bead%2015." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Male & Female</span><span>Style: Hand-beaded</span></div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our male and female hand-bead collection.</p>
+                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Male%20%26%20Female%20Hand-Bead%2015." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
                 </div>
               </div>
-              <div aria-label="16 of 16" aria-roledescription="slide" class="unisex-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
+              <div aria-label="16 of 16" aria-roledescription="slide" class="male-female-bead-card group relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl" role="group">
                 <div class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container">
-                  <img alt="Unisex hand bead design 16" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/unisex_16.jpg" />
+                  <img alt="Male and female hand-bead design 16" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" src="./image/male_female_hand_bead_16.jpg" />
                   <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                   <div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full bg-surface/90 text-on-surface font-label-caps text-label-caps uppercase backdrop-blur-sm shadow-sm">Design 16</span></div>
-                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Unisex Hand Bead 16</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
+                  <div class="absolute bottom-4 left-4 right-4 text-surface"><p class="font-headline-sm text-[20px] text-surface mb-1">Male & Female Hand-Bead 16</p><p class="font-body-sm text-body-sm text-surface-dim font-light">Handcrafted bead design</p></div>
                 </div>
                 <div class="p-5 flex flex-col gap-3">
-                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Unisex</span><span>Style: Hand-beaded</span></div>
-                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our unisex collection.</p>
-                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Unisex%20Hand%20Bead%2016." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Collection: Male & Female</span><span>Style: Hand-beaded</span></div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">A handcrafted bead design from our male and female hand-bead collection.</p>
+                  <a class="text-primary font-label-md text-label-md group/btn hover:text-on-surface pt-2 border-t border-outline-variant/20 inline-flex items-center justify-between transition-colors duration-300" href="https://wa.me/9131386416?text=Hi%2C%20I%27m%20interested%20in%20Male%20%26%20Female%20Hand-Bead%2016." rel="noopener noreferrer" target="_blank"><span>Ask about this design</span><span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">north_east</span></a>
                 </div>
               </div>
             </div>

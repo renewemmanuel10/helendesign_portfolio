@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const revealTracks = document.querySelectorAll(
-    "#male-beaded-necklaces [data-carousel-track], #unisex-hand-bead [data-carousel-track]",
+    "#male-beaded-necklaces [data-carousel-track], #male-female-hand-bead [data-carousel-track]",
   );
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ) {
     revealTracks.forEach((track) => {
       const cards = track.querySelectorAll(
-        ".male-necklace-card, .unisex-bead-card",
+        ".male-necklace-card, .male-female-bead-card",
       );
       if (!cards.length) return;
 
