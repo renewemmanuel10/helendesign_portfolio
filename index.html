@@ -48,6 +48,7 @@
       }
       .men-beads-track,
       .women-bag-track,
+      .lip-gloss-track,
       .female-bead-track,
       .male-necklace-track,
       .male-female-bead-track {
@@ -61,6 +62,7 @@
       }
       .men-beads-track::-webkit-scrollbar,
       .women-bag-track::-webkit-scrollbar,
+      .lip-gloss-track::-webkit-scrollbar,
       .female-bead-track::-webkit-scrollbar,
       .male-necklace-track::-webkit-scrollbar,
       .male-female-bead-track::-webkit-scrollbar {
@@ -71,6 +73,10 @@
       .female-bead-card,
       .male-necklace-card,
       .male-female-bead-card {
+        flex: 0 0 100%;
+        scroll-snap-align: start;
+      }
+      #lip-gloss-track > article {
         flex: 0 0 100%;
         scroll-snap-align: start;
       }
@@ -106,6 +112,9 @@
         .male-female-bead-card {
           flex-basis: calc((100% - 1.5rem) / 2);
         }
+        #lip-gloss-track > article {
+          flex-basis: calc((100% - 1.5rem) / 2);
+        }
       }
       @media (min-width: 1024px) {
         .men-beads-card,
@@ -113,6 +122,9 @@
         .female-bead-card,
         .male-necklace-card,
         .male-female-bead-card {
+          flex-basis: calc((100% - 3rem) / 3);
+        }
+        #lip-gloss-track > article {
           flex-basis: calc((100% - 3rem) / 3);
         }
       }
@@ -150,6 +162,7 @@
       @media (prefers-reduced-motion: reduce) {
         .men-beads-track,
         .women-bag-track,
+        .lip-gloss-track,
         .female-bead-track,
         .male-necklace-track,
         .male-female-bead-track {
@@ -1290,29 +1303,83 @@
         <!-- other projetct -->
 
         <section
-          class="w-full bg-surface-container-low py-16 md:py-20 lg:py-28"
+          aria-label="Lip gloss and lip oil collection"
+          aria-roledescription="carousel"
+          class="w-full bg-surface py-20 lg:py-28"
+          data-carousel
           id="other-products"
         >
           <div
             class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin"
           >
-            <div class="max-w-2xl mx-auto mb-10 text-center md:mb-14">
+            <div
+              class="mb-10 flex flex-col gap-6 md:mb-12 md:flex-row md:items-end md:justify-between"
+            >
+              <div class="max-w-2xl">
               <span
-                class="block mb-3 font-label-caps text-label-caps uppercase tracking-[0.25em] text-primary"
+                class="mb-3 block font-label-caps text-label-caps uppercase tracking-[0.25em] text-primary"
                 >The Élégance Edit</span
               >
-              <h2
-                class="mb-4 font-headline-lg text-headline-lg text-on-surface"
-              >
-                Other Products
+              <h2 class="mb-4 font-headline-lg text-headline-lg text-on-surface">
+                Lip Gloss Gallery
               </h2>
               <p class="font-body-md text-body-md text-on-surface-variant">
                 Discover our curated lip gloss and lip oil favorites for a
                 luminous finishing touch.
               </p>
+              </div>
+              <div class="flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  class="mr-2 font-label-sm text-label-sm text-on-surface-variant"
+                  data-carousel-counter
+                  >01 / 19</span
+                >
+                <button
+                  aria-label="Previous lip gloss products"
+                  aria-controls="lip-gloss-track"
+                  class="flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-surface text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  data-carousel-previous
+                  type="button"
+                >
+                  <span aria-hidden="true" class="material-symbols-outlined"
+                    >arrow_back</span
+                  >
+                </button>
+                <button
+                  aria-label="Pause automatic carousel"
+                  aria-controls="lip-gloss-track"
+                  aria-pressed="false"
+                  class="flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-surface text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
+                  data-carousel-toggle
+                  type="button"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="material-symbols-outlined"
+                    data-carousel-icon
+                    >pause</span
+                  >
+                </button>
+                <button
+                  aria-label="Next lip gloss products"
+                  aria-controls="lip-gloss-track"
+                  class="flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-surface text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  data-carousel-next
+                  type="button"
+                >
+                  <span aria-hidden="true" class="material-symbols-outlined"
+                    >arrow_forward</span
+                  >
+                </button>
+              </div>
             </div>
             <div
-              class="grid grid-cols-1 gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-3 lg:gap-8"
+              aria-label="Lip gloss and lip oil products"
+              class="lip-gloss-track"
+              data-carousel-track
+              id="lip-gloss-track"
+              tabindex="0"
             >
               <article
                 class="group flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl"
@@ -1539,151 +1606,151 @@
                   >
                 </div>
               </article>
-            </div>
-            <div class="mt-14">
-              <div class="mb-6 text-center">
-                <span
-                  class="mb-3 block font-label-caps text-label-caps uppercase tracking-[0.25em] text-primary"
-                  >Our Lip Gloss Collection</span
+                <article
+                  class="group flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl"
                 >
-                <h3 class="font-headline-lg text-headline-lg text-on-surface">
-                  Lip Gloss Gallery
-                </h3>
-              </div>
-              <div
-                class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-5 lg:grid-cols-4"
-              >
-                <figure
-                  class="group aspect-square overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container shadow-sm"
-                >
-                  <img
-                    alt="Lip gloss photo 1"
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                    src="./image/lip_1.jpg"
-                  />
-                </figure>
-                <figure
-                  class="group aspect-square overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container shadow-sm"
-                >
-                  <img
-                    alt="Lip gloss photo 2"
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                    src="./image/lip_2.jpg"
-                  />
-                </figure>
-                <figure
-                  class="group aspect-square overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container shadow-sm"
-                >
-                  <img
-                    alt="Lip gloss photo 3"
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                    src="./image/lip_3.jpg"
-                  />
-                </figure>
-                <figure
-                  class="group aspect-square overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container shadow-sm"
-                >
-                  <img
-                    alt="Lip gloss photo 4"
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                    src="./image/lip_4.jpg"
-                  />
-                </figure>
-                <figure
-                  class="group aspect-square overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container shadow-sm"
-                >
-                  <img
-                    alt="Lip gloss photo 5"
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                    src="./image/Lip_5.jpg"
-                  />
-                </figure>
-                <figure
-                  class="group aspect-square overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container shadow-sm"
-                >
-                  <img
-                    alt="Lip gloss photo 6"
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                    src="./image/Lip_6.jpg"
-                  />
-                </figure>
-                <figure
-                  class="group aspect-square overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container shadow-sm"
-                >
-                  <img
-                    alt="Lip gloss photo 7"
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                    src="./image/lip_7.jpg"
-                  />
-                </figure>
-                <figure
-                  class="group aspect-square overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container shadow-sm"
-                >
-                  <img
-                    alt="Lip gloss photo 8"
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                    src="./image/lip_8.jpg"
-                  />
-                </figure>
-                <figure
-                  class="group aspect-square overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container shadow-sm"
-                >
-                  <img
-                    alt="Lip gloss photo 9"
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                    src="./image/Lip_9.jpg"
-                  />
-                </figure>
-                <figure
-                  class="group aspect-square overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container shadow-sm"
-                >
-                  <img
-                    alt="Lip gloss photo 10"
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                    src="./image/lip_10.jpg"
-                  />
-                </figure>
-                <figure
-                  class="group aspect-square overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container shadow-sm"
-                >
-                  <img
-                    alt="Lip gloss photo 11"
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                    src="./image/lip_11.jpg"
-                  />
-                </figure>
-                <figure
-                  class="group aspect-square overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container shadow-sm"
-                >
-                  <img
-                    alt="Lip gloss photo 12"
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                    src="./image/lip_12.jpg"
-                  />
-                </figure>
-                <figure
-                  class="group aspect-square overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container shadow-sm"
-                >
-                  <img
-                    alt="Lip gloss photo 14"
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                    src="./image/lip_14.jpg"
-                  />
-                </figure>
-              </div>
+                  <div class="relative aspect-[4/3] overflow-hidden bg-surface-container">
+                    <img alt="Pink lip gloss look" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" src="./image/lip_1.jpg" />
+                    <span class="absolute left-4 top-4 rounded-full bg-surface/90 px-3 py-1 font-label-caps text-label-caps uppercase text-primary backdrop-blur-sm">Lip gloss</span>
+                  </div>
+                  <div class="flex flex-1 flex-col p-5 md:p-6">
+                    <h3 class="mb-2 font-headline-sm text-headline-sm text-on-surface">Pink Gloss Look</h3>
+                    <p class="mb-6 flex-1 font-body-sm text-body-sm text-on-surface-variant">A luminous pink lip finish for a polished, everyday look.</p>
+                    <a class="inline-flex min-h-11 items-center justify-center rounded-full border border-primary px-5 py-2 font-label-caps text-label-caps uppercase text-primary transition-colors hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://wa.me/9131386416" rel="noopener noreferrer" target="_blank">Ask about this product</a>
+                  </div>
+                </article>
+                <article class="group flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-surface-container">
+                    <img alt="Rosy lip gloss finish" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" src="./image/lip_2.jpg" />
+                    <span class="absolute left-4 top-4 rounded-full bg-surface/90 px-3 py-1 font-label-caps text-label-caps uppercase text-primary backdrop-blur-sm">Lip gloss</span>
+                  </div>
+                  <div class="flex flex-1 flex-col p-5 md:p-6">
+                    <h3 class="mb-2 font-headline-sm text-headline-sm text-on-surface">Rosy Shine</h3>
+                    <p class="mb-6 flex-1 font-body-sm text-body-sm text-on-surface-variant">A soft rosy shade with a smooth, glossy finish.</p>
+                    <a class="inline-flex min-h-11 items-center justify-center rounded-full border border-primary px-5 py-2 font-label-caps text-label-caps uppercase text-primary transition-colors hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://wa.me/9131386416" rel="noopener noreferrer" target="_blank">Ask about this product</a>
+                  </div>
+                </article>
+                <article class="group flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-surface-container">
+                    <img alt="Glossy lip color" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" src="./image/lip_3.jpg" />
+                    <span class="absolute left-4 top-4 rounded-full bg-surface/90 px-3 py-1 font-label-caps text-label-caps uppercase text-primary backdrop-blur-sm">Lip gloss</span>
+                  </div>
+                  <div class="flex flex-1 flex-col p-5 md:p-6">
+                    <h3 class="mb-2 font-headline-sm text-headline-sm text-on-surface">Glossy Color</h3>
+                    <p class="mb-6 flex-1 font-body-sm text-body-sm text-on-surface-variant">Rich color and glossy shine in one effortless finish.</p>
+                    <a class="inline-flex min-h-11 items-center justify-center rounded-full border border-primary px-5 py-2 font-label-caps text-label-caps uppercase text-primary transition-colors hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://wa.me/9131386416" rel="noopener noreferrer" target="_blank">Ask about this product</a>
+                  </div>
+                </article>
+                <article class="group flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-surface-container">
+                    <img alt="Nude lip gloss finish" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" src="./image/lip_4.jpg" />
+                    <span class="absolute left-4 top-4 rounded-full bg-surface/90 px-3 py-1 font-label-caps text-label-caps uppercase text-primary backdrop-blur-sm">Lip gloss</span>
+                  </div>
+                  <div class="flex flex-1 flex-col p-5 md:p-6">
+                    <h3 class="mb-2 font-headline-sm text-headline-sm text-on-surface">Nude Glow</h3>
+                    <p class="mb-6 flex-1 font-body-sm text-body-sm text-on-surface-variant">A flattering nude tone with a fresh, luminous sheen.</p>
+                    <a class="inline-flex min-h-11 items-center justify-center rounded-full border border-primary px-5 py-2 font-label-caps text-label-caps uppercase text-primary transition-colors hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://wa.me/9131386416" rel="noopener noreferrer" target="_blank">Ask about this product</a>
+                  </div>
+                </article>
+                <article class="group flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-surface-container">
+                    <img alt="Clear high-shine lip gloss" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" src="./image/Lip_5.jpg" />
+                    <span class="absolute left-4 top-4 rounded-full bg-surface/90 px-3 py-1 font-label-caps text-label-caps uppercase text-primary backdrop-blur-sm">Lip gloss</span>
+                  </div>
+                  <div class="flex flex-1 flex-col p-5 md:p-6">
+                    <h3 class="mb-2 font-headline-sm text-headline-sm text-on-surface">Crystal Shine</h3>
+                    <p class="mb-6 flex-1 font-body-sm text-body-sm text-on-surface-variant">A crystal-clear gloss that adds instant radiance.</p>
+                    <a class="inline-flex min-h-11 items-center justify-center rounded-full border border-primary px-5 py-2 font-label-caps text-label-caps uppercase text-primary transition-colors hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://wa.me/9131386416" rel="noopener noreferrer" target="_blank">Ask about this product</a>
+                  </div>
+                </article>
+                <article class="group flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-surface-container">
+                    <img alt="Bold pink lip gloss" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" src="./image/Lip_6.jpg" />
+                    <span class="absolute left-4 top-4 rounded-full bg-surface/90 px-3 py-1 font-label-caps text-label-caps uppercase text-primary backdrop-blur-sm">Lip gloss</span>
+                  </div>
+                  <div class="flex flex-1 flex-col p-5 md:p-6">
+                    <h3 class="mb-2 font-headline-sm text-headline-sm text-on-surface">Bold Pink</h3>
+                    <p class="mb-6 flex-1 font-body-sm text-body-sm text-on-surface-variant">A vivid pink gloss for a confident, statement lip.</p>
+                    <a class="inline-flex min-h-11 items-center justify-center rounded-full border border-primary px-5 py-2 font-label-caps text-label-caps uppercase text-primary transition-colors hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://wa.me/9131386416" rel="noopener noreferrer" target="_blank">Ask about this product</a>
+                  </div>
+                </article>
+                <article class="group flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-surface-container">
+                    <img alt="Soft glossy lip color" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" src="./image/lip_7.jpg" />
+                    <span class="absolute left-4 top-4 rounded-full bg-surface/90 px-3 py-1 font-label-caps text-label-caps uppercase text-primary backdrop-blur-sm">Lip gloss</span>
+                  </div>
+                  <div class="flex flex-1 flex-col p-5 md:p-6">
+                    <h3 class="mb-2 font-headline-sm text-headline-sm text-on-surface">Soft Glow</h3>
+                    <p class="mb-6 flex-1 font-body-sm text-body-sm text-on-surface-variant">A delicate wash of color with a comfortable glossy finish.</p>
+                    <a class="inline-flex min-h-11 items-center justify-center rounded-full border border-primary px-5 py-2 font-label-caps text-label-caps uppercase text-primary transition-colors hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://wa.me/9131386416" rel="noopener noreferrer" target="_blank">Ask about this product</a>
+                  </div>
+                </article>
+                <article class="group flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-surface-container">
+                    <img alt="Warm glossy lip look" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" src="./image/lip_8.jpg" />
+                    <span class="absolute left-4 top-4 rounded-full bg-surface/90 px-3 py-1 font-label-caps text-label-caps uppercase text-primary backdrop-blur-sm">Lip gloss</span>
+                  </div>
+                  <div class="flex flex-1 flex-col p-5 md:p-6">
+                    <h3 class="mb-2 font-headline-sm text-headline-sm text-on-surface">Warm Shine</h3>
+                    <p class="mb-6 flex-1 font-body-sm text-body-sm text-on-surface-variant">A warm-toned gloss with a polished, high-shine effect.</p>
+                    <a class="inline-flex min-h-11 items-center justify-center rounded-full border border-primary px-5 py-2 font-label-caps text-label-caps uppercase text-primary transition-colors hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://wa.me/9131386416" rel="noopener noreferrer" target="_blank">Ask about this product</a>
+                  </div>
+                </article>
+                <article class="group flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-surface-container">
+                    <img alt="Shimmering lip gloss" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" src="./image/Lip_9.jpg" />
+                    <span class="absolute left-4 top-4 rounded-full bg-surface/90 px-3 py-1 font-label-caps text-label-caps uppercase text-primary backdrop-blur-sm">Lip gloss</span>
+                  </div>
+                  <div class="flex flex-1 flex-col p-5 md:p-6">
+                    <h3 class="mb-2 font-headline-sm text-headline-sm text-on-surface">Shimmer Gloss</h3>
+                    <p class="mb-6 flex-1 font-body-sm text-body-sm text-on-surface-variant">Fine shimmer and luminous shine for a radiant lip look.</p>
+                    <a class="inline-flex min-h-11 items-center justify-center rounded-full border border-primary px-5 py-2 font-label-caps text-label-caps uppercase text-primary transition-colors hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://wa.me/9131386416" rel="noopener noreferrer" target="_blank">Ask about this product</a>
+                  </div>
+                </article>
+                <article class="group flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-surface-container">
+                    <img alt="Classic pink lip gloss" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" src="./image/lip_10.jpg" />
+                    <span class="absolute left-4 top-4 rounded-full bg-surface/90 px-3 py-1 font-label-caps text-label-caps uppercase text-primary backdrop-blur-sm">Lip gloss</span>
+                  </div>
+                  <div class="flex flex-1 flex-col p-5 md:p-6">
+                    <h3 class="mb-2 font-headline-sm text-headline-sm text-on-surface">Classic Pink</h3>
+                    <p class="mb-6 flex-1 font-body-sm text-body-sm text-on-surface-variant">A timeless pink gloss that complements every mood.</p>
+                    <a class="inline-flex min-h-11 items-center justify-center rounded-full border border-primary px-5 py-2 font-label-caps text-label-caps uppercase text-primary transition-colors hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://wa.me/9131386416" rel="noopener noreferrer" target="_blank">Ask about this product</a>
+                  </div>
+                </article>
+                <article class="group flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-surface-container">
+                    <img alt="Bright lip gloss color" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" src="./image/lip_11.jpg" />
+                    <span class="absolute left-4 top-4 rounded-full bg-surface/90 px-3 py-1 font-label-caps text-label-caps uppercase text-primary backdrop-blur-sm">Lip gloss</span>
+                  </div>
+                  <div class="flex flex-1 flex-col p-5 md:p-6">
+                    <h3 class="mb-2 font-headline-sm text-headline-sm text-on-surface">Bright Finish</h3>
+                    <p class="mb-6 flex-1 font-body-sm text-body-sm text-on-surface-variant">Bright color and reflective shine for a fresh lip look.</p>
+                    <a class="inline-flex min-h-11 items-center justify-center rounded-full border border-primary px-5 py-2 font-label-caps text-label-caps uppercase text-primary transition-colors hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://wa.me/9131386416" rel="noopener noreferrer" target="_blank">Ask about this product</a>
+                  </div>
+                </article>
+                <article class="group flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-surface-container">
+                    <img alt="Juicy lip gloss finish" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" src="./image/lip_12.jpg" />
+                    <span class="absolute left-4 top-4 rounded-full bg-surface/90 px-3 py-1 font-label-caps text-label-caps uppercase text-primary backdrop-blur-sm">Lip gloss</span>
+                  </div>
+                  <div class="flex flex-1 flex-col p-5 md:p-6">
+                    <h3 class="mb-2 font-headline-sm text-headline-sm text-on-surface">Juicy Shine</h3>
+                    <p class="mb-6 flex-1 font-body-sm text-body-sm text-on-surface-variant">A juicy, light-catching finish for beautifully glossy lips.</p>
+                    <a class="inline-flex min-h-11 items-center justify-center rounded-full border border-primary px-5 py-2 font-label-caps text-label-caps uppercase text-primary transition-colors hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://wa.me/9131386416" rel="noopener noreferrer" target="_blank">Ask about this product</a>
+                  </div>
+                </article>
+                <article class="group flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-surface-container">
+                    <img alt="Luxury lip gloss collection" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" src="./image/lip_14.jpg" />
+                    <span class="absolute left-4 top-4 rounded-full bg-surface/90 px-3 py-1 font-label-caps text-label-caps uppercase text-primary backdrop-blur-sm">Lip gloss</span>
+                  </div>
+                  <div class="flex flex-1 flex-col p-5 md:p-6">
+                    <h3 class="mb-2 font-headline-sm text-headline-sm text-on-surface">Luminous Finish</h3>
+                    <p class="mb-6 flex-1 font-body-sm text-body-sm text-on-surface-variant">A luminous finishing gloss for an elegant, polished look.</p>
+                    <a class="inline-flex min-h-11 items-center justify-center rounded-full border border-primary px-5 py-2 font-label-caps text-label-caps uppercase text-primary transition-colors hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://wa.me/9131386416" rel="noopener noreferrer" target="_blank">Ask about this product</a>
+                  </div>
+                </article>
             </div>
           </div>
         </section>
