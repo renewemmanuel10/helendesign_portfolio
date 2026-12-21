@@ -76,7 +76,8 @@
         flex: 0 0 100%;
         scroll-snap-align: start;
       }
-      #lip-gloss-track > article {
+      #lip-gloss-track > article,
+      #other-lip-gloss-track > article {
         flex: 0 0 100%;
         scroll-snap-align: start;
       }
@@ -112,7 +113,8 @@
         .male-female-bead-card {
           flex-basis: calc((100% - 1.5rem) / 2);
         }
-        #lip-gloss-track > article {
+        #lip-gloss-track > article,
+        #other-lip-gloss-track > article {
           flex-basis: calc((100% - 1.5rem) / 2);
         }
       }
@@ -124,7 +126,8 @@
         .male-female-bead-card {
           flex-basis: calc((100% - 3rem) / 3);
         }
-        #lip-gloss-track > article {
+        #lip-gloss-track > article,
+        #other-lip-gloss-track > article {
           flex-basis: calc((100% - 3rem) / 3);
         }
       }
@@ -1321,7 +1324,7 @@
                 >The Élégance Edit</span
               >
               <h2 class="mb-4 font-headline-lg text-headline-lg text-on-surface">
-                Lip Gloss Gallery
+                Lip Gloss Collection
               </h2>
               <p class="font-body-md text-body-md text-on-surface-variant">
                 Discover our curated lip gloss and lip oil favorites for a
@@ -1333,7 +1336,7 @@
                   aria-hidden="true"
                   class="mr-2 font-label-sm text-label-sm text-on-surface-variant"
                   data-carousel-counter
-                  >01 / 19</span
+                  >01 / 06</span
                 >
                 <button
                   aria-label="Previous lip gloss products"
@@ -1606,6 +1609,39 @@
                   >
                 </div>
               </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Other lip gloss collection -->
+        <section
+          aria-label="Other lip gloss collection"
+          aria-roledescription="carousel"
+          class="w-full bg-surface-container-low py-20 lg:py-28"
+          data-carousel
+          id="other-lip-gloss-products"
+        >
+          <div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
+            <div class="mb-10 flex flex-col gap-6 md:mb-12 md:flex-row md:items-end md:justify-between">
+              <div class="max-w-2xl">
+                <span class="mb-3 block font-label-caps text-label-caps uppercase tracking-[0.25em] text-primary">More from the edit</span>
+                <h2 class="mb-4 font-headline-lg text-headline-lg text-on-surface">Others</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">Explore additional lip gloss finishes and looks.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <span aria-hidden="true" class="mr-2 font-label-sm text-label-sm text-on-surface-variant" data-carousel-counter>01 / 13</span>
+                <button aria-label="Previous other lip gloss products" aria-controls="other-lip-gloss-track" class="flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-surface text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" data-carousel-previous type="button">
+                  <span aria-hidden="true" class="material-symbols-outlined">arrow_back</span>
+                </button>
+                <button aria-label="Pause automatic carousel" aria-controls="other-lip-gloss-track" aria-pressed="false" class="flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-surface text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50" data-carousel-toggle type="button">
+                  <span aria-hidden="true" class="material-symbols-outlined" data-carousel-icon>pause</span>
+                </button>
+                <button aria-label="Next other lip gloss products" aria-controls="other-lip-gloss-track" class="flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-surface text-on-surface transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" data-carousel-next type="button">
+                  <span aria-hidden="true" class="material-symbols-outlined">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+            <div aria-label="Other lip gloss products" class="lip-gloss-track" data-carousel-track id="other-lip-gloss-track" tabindex="0">
                 <article
                   class="group flex flex-col overflow-hidden rounded-xl border border-outline-variant/30 bg-surface-container-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl"
                 >
