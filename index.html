@@ -43,6 +43,62 @@
           margin-bottom: 0 !important;
         }
       }
+      .reveal-heading,
+      .reveal-paragraph,
+      .reveal-image,
+      .reveal-block,
+      .reveal-card {
+        opacity: 1;
+        transform: none;
+      }
+      body.reveal-enabled .reveal-heading,
+      body.reveal-enabled .reveal-paragraph,
+      body.reveal-enabled .reveal-image,
+      body.reveal-enabled .reveal-block,
+      body.reveal-enabled .reveal-card {
+        opacity: 0;
+        transform: translate3d(0, 16px, 0);
+        transition:
+          opacity 650ms ease,
+          transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+        transition-delay: var(--reveal-delay, 0ms);
+        will-change: opacity, transform;
+      }
+      body.reveal-enabled .reveal-heading.reveal-visible,
+      body.reveal-enabled .reveal-paragraph.reveal-visible,
+      body.reveal-enabled .reveal-image.reveal-visible,
+      body.reveal-enabled .reveal-block.reveal-visible,
+      body.reveal-enabled .reveal-card.reveal-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        will-change: auto;
+      }
+      body.reveal-enabled .reveal-heading {
+        transform: translate3d(0, 20px, 0);
+      }
+      body.reveal-enabled .reveal-image {
+        transform: translate3d(0, 12px, 0) scale(0.985);
+      }
+      body.reveal-enabled .reveal-card {
+        transform: translate3d(0, 14px, 0);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        body.reveal-enabled .reveal-heading,
+        body.reveal-enabled .reveal-paragraph,
+        body.reveal-enabled .reveal-image,
+        body.reveal-enabled .reveal-block,
+        body.reveal-enabled .reveal-card,
+        body.reveal-enabled .reveal-heading.reveal-visible,
+        body.reveal-enabled .reveal-paragraph.reveal-visible,
+        body.reveal-enabled .reveal-image.reveal-visible,
+        body.reveal-enabled .reveal-block.reveal-visible,
+        body.reveal-enabled .reveal-card.reveal-visible {
+          opacity: 1;
+          transform: none;
+          transition: none;
+          will-change: auto;
+        }
+      }
       ::-webkit-scrollbar {
         display: none;
       }
@@ -4748,5 +4804,6 @@
       </div>
     </footer>
     <script src="./script.js" defer></script>
+    <script src="./lazy-loading.js" defer></script>
   </body>
 </html>

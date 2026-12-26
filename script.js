@@ -100,7 +100,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+  const initializeCarousel = (carousel) => {
+    if (carousel.dataset.initialized === "true") return;
+    carousel.dataset.initialized = "true";
     const track = carousel.querySelector("[data-carousel-track]");
     const previousButton = carousel.querySelector("[data-carousel-previous]");
     const nextButton = carousel.querySelector("[data-carousel-next]");
@@ -115,11 +117,15 @@ document.addEventListener("DOMContentLoaded", () => {
       !toggleIcon ||
       !counter
     ) {
+      delete carousel.dataset.initialized;
       return;
     }
 
     const cards = Array.from(track.children);
-    if (!cards.length) return;
+    if (!cards.length) {
+      delete carousel.dataset.initialized;
+      return;
+    }
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -236,5 +242,10 @@ document.addEventListener("DOMContentLoaded", () => {
     updateToggleButton();
     updateCounter();
     startAutoplay();
+  };
+
+  window.initializeCarousel = initializeCarousel;
+  document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+    if (carousel.closest(".glam-hero")) initializeCarousel(carousel);
   });
 });
