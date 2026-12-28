@@ -14,10 +14,16 @@
   };
 
   const addRevealClass = (element, className) => {
+    const hasHoverTransform = Array.from(element.classList).some((name) =>
+      /^(?:hover|group-hover|focus-hover|active):(?:scale|rotate|translate|skew)/.test(
+        name,
+      ),
+    );
     if (
       element.closest(".glam-hero") ||
       element.closest("header") ||
-      element.classList.contains("is-reveal-pending")
+      element.classList.contains("is-reveal-pending") ||
+      hasHoverTransform
     ) {
       return;
     }

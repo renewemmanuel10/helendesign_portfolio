@@ -245,7 +245,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   window.initializeCarousel = initializeCarousel;
-  document.querySelectorAll("[data-carousel]").forEach((carousel) => {
-    if (carousel.closest(".glam-hero")) initializeCarousel(carousel);
-  });
+  document
+    .querySelectorAll("[data-carousel]")
+    .forEach((carousel) => initializeCarousel(carousel));
 });
